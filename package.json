@@ -1,0 +1,27 @@
+{
+  "name": "vercel-ai-sdk-specstream-tools",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/src/specstream-tools.js",
+  "types": "dist/src/specstream-tools.d.ts",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc",
+    "test": "tsc && node --test dist/src/test/tools.test.js",
+    "example": "tsc && node dist/examples/agent.js",
+    "check-live": "tsc && node dist/examples/check-live.js"
+  },
+  "dependencies": {
+    "ai": "^7.0.187",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
