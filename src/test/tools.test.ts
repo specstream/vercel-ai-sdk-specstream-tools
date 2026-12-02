@@ -35,7 +35,7 @@ before(async () => {
       return send(200, {
         lists: [
           { family: "carriers", title: "New trucking companies in Texas", page: "/data/carriers/new/texas", rows: 1323, price_usd: 66.15, key_column: "USDOT number", feed_usd_month: 85.2 },
-          { family: "business-licenses", title: "New business licenses in Texas", page: "/data/business-licenses/texas", rows: null, price_usd: null, key_column: null, feed_usd_month: null },
+          { family: "business-licenses", title: "New business licenses in Texas", page: "/data/business-licenses/texas-sales-tax-permits/naics/484110", rows: null, price_usd: null, key_column: null, feed_usd_month: null },
         ],
         next_cursor: "abc",
       });
@@ -107,7 +107,7 @@ test("catalogLookup needs no key and keeps null counts as null", async () => {
   assert.equal(calls[0].path, "/v1/data/lists/search?q=new+trucking+companies+texas&limit=2");
   assert.deepEqual((found as { lists: unknown[] }).lists, [
     { title: "New trucking companies in Texas", page: "https://specstream.ai/data/carriers/new/texas", rows: 1323, priceUsd: 66.15, weeklyFeedUsdPerMonth: 85.2 },
-    { title: "New business licenses in Texas", page: "https://specstream.ai/data/business-licenses/texas", rows: null, priceUsd: null, weeklyFeedUsdPerMonth: null },
+    { title: "New business licenses in Texas", page: "https://specstream.ai/data/business-licenses/texas-sales-tax-permits/naics/484110", rows: null, priceUsd: null, weeklyFeedUsdPerMonth: null },
   ]);
 });
 
